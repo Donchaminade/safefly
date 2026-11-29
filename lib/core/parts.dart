@@ -521,6 +521,7 @@ void toast(BuildContext context, String text, {String? action, VoidCallback? onA
     margin: const EdgeInsets.fromLTRB(20, 0, 20, 96),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     duration: const Duration(milliseconds: 2200),
+    persist: false,
     content: Text(text, style: Faces.sans(13.5, weight: 500, color: Palette.white)),
     action: action == null ? null : SnackBarAction(label: action, textColor: Palette.greenLight, onPressed: onAction ?? () {}),
   ));

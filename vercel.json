@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "if [ ! -x .flutter/bin/flutter ]; then git clone https://github.com/flutter/flutter.git -b 3.38.10 --depth 1 .flutter; fi && .flutter/bin/flutter config --no-analytics --no-cli-animations && .flutter/bin/flutter pub get",
+  "buildCommand": ".flutter/bin/flutter build web --release",
+  "outputDirectory": "build/web",
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

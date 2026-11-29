@@ -15,11 +15,12 @@ Future<void> main() async {
   final demo = q['demo'] == '1';
   if (demo) AppState.i.resetDemo();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
-  runApp(SafeflyApp(demo: demo, device: q['device'] == '1'));
+  runApp(SafeflyApp(demo: demo, device: q['device'] == '1', screen: q['screen']));
 }
 
 class SafeflyApp extends StatefulWidget {
-  const SafeflyApp({super.key, this.demo = false, this.device = false});
+  const SafeflyApp({super.key, this.demo = false, this.device = false, this.screen});
+  final String? screen;
   final bool demo;
   final bool device;
   @override
@@ -32,6 +33,8 @@ class _SafeflyAppState extends State<SafeflyApp> {
     super.initState();
     if (widget.demo) {
       WidgetsBinding.instance.addPostFrameCallback((_) => Future.delayed(const Duration(milliseconds: 200), () => Demo.run(navKey)));
+    } else if (widget.screen != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => openScreen(widget.screen!, navKey));
     }
   }
 

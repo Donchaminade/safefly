@@ -23,7 +23,7 @@ class HomeState extends State<Home> with TickerProviderStateMixin {
   late final search = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
   late final spin = AnimationController(vsync: this, duration: const Duration(milliseconds: 800))..repeat();
   late final hearts = List.generate(destinations.length, (_) => AnimationController(vsync: this, duration: const Duration(milliseconds: 700))..value = 1);
-  late final rows = List.generate(3, (_) => AnimationController(vsync: this, duration: const Duration(milliseconds: 380)));
+  late final rows = List.generate(3, (_) => AnimationController(vsync: this, duration: const Duration(milliseconds: 380), value: 1));
   final open = <int>{};
   final scroll = ScrollController();
   final _searchKey = GlobalKey();
@@ -173,7 +173,7 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final clock = Stage.of(context);
-    final w = width * 0.66;
+    final w = width * 0.62;
     return Positioned(
       top: top,
       right: 0,

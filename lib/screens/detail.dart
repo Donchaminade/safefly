@@ -83,7 +83,7 @@ class DetailRoute<T> extends PageRoute<T> {
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) =>
-      Detail(model: model, open: animation, from: from, burst: burst, image: image);
+      Material(type: MaterialType.transparency, child: Detail(model: model, open: animation, from: from, burst: burst, image: image));
 
   @override
   Widget buildTransitions(BuildContext context, Animation<double> a, Animation<double> s, Widget child) => child;
@@ -416,7 +416,7 @@ class _Body extends StatelessWidget {
                               blendMode: BlendMode.dstIn,
                               shaderCallback: (r) => LinearGradient(
                                 colors: const [Color(0xFF000000), Color(0x00000000)],
-                                stops: [((titleW * typed - 18) / r.width).clamp(0.0, 1.0), ((titleW * typed) / r.width).clamp(0.0, 1.0)],
+                                stops: [(((titleW + 18) * typed - 18) / r.width).clamp(0.0, 1.0), (((titleW + 18) * typed) / r.width).clamp(0.0001, 1.0)],
                               ).createShader(r),
                               child: Text(m.title, style: title, maxLines: 1, overflow: TextOverflow.ellipsis),
                             ),
