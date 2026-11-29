@@ -45,3 +45,7 @@ app.*.map.json
 /android/app/release
 /build/
 /.flutter/
+
+# Builds Android (publiés uniquement dans les Releases GitHub)
+*.apk
+*.aab

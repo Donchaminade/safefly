@@ -7,6 +7,7 @@
 **Find your perfect stay.** Une app mobile Flutter de réservation (hôtels, vols, voitures, activités), en maquette complète et animée, sans backend.
 
 [![Démo en ligne](https://img.shields.io/badge/Démo-safefly--app.vercel.app-1F8A4C?style=for-the-badge&logo=vercel)](https://safefly-app.vercel.app)
+[![Télécharger l'APK](https://img.shields.io/badge/Android-APK%20v1.0.0-1F8A4C?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Donchaminade/safefly/releases/latest)
 [![Rejouer le reel](https://img.shields.io/badge/Rejouer-?demo=1-15398C?style=for-the-badge)](https://safefly-app.vercel.app/?demo=1)
 ![Flutter](https://img.shields.io/badge/Flutter-3.38-1F8A4C?logo=flutter)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-15398C)
@@ -36,6 +37,18 @@
 | <img src="screenshots/17-favoris.png" width="200"/> | <img src="screenshots/18-plus.png" width="200"/> | <img src="screenshots/19-notifications.png" width="200"/> | <img src="screenshots/20-destinations.png" width="200"/> |
 
 🎞️ Vidéos : [`video/safefly-1920x1080.mp4`](video/safefly-1920x1080.mp4) (16:9) · [`video/safefly-1080x1920.mp4`](video/safefly-1080x1920.mp4) (9:16)
+
+## 📲 Installer sur Android
+
+L'APK est publié dans les [Releases GitHub](https://github.com/Donchaminade/safefly/releases/latest) (fichier `Safefly-v1.0.0.apk`, il n'est pas stocké dans le dépôt).
+
+1. Téléchargez `Safefly-v1.0.0.apk` depuis la dernière Release.
+2. Ouvrez-le sur le téléphone et autorisez l'installation depuis cette source.
+3. Lancez **Safefly** depuis l'écran d'accueil.
+
+Pour le construire vous-même : `flutter build apk --release` (Android 7.0+, JDK 17).
+
+---
 
 ## 🎞️ Les animations (reprises du reel)
 

@@ -1,11 +1,9 @@
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
-
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/parts.dart';
+import 'core/platform/ready_stub.dart' if (dart.library.js_interop) 'core/platform/ready_web.dart';
 import 'core/store.dart';
 import 'demo.dart';
 import 'shell.dart';
@@ -21,7 +19,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
   runApp(SafeflyApp(demo: demo, device: q['device'] == '1', screen: q['screen']));
   if (kIsWeb) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => globalContext.setProperty('sfReady'.toJS, true.toJS));
+    WidgetsBinding.instance.addPostFrameCallback((_) => markReady());
   }
 }
 
@@ -74,7 +72,7 @@ class DeviceFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
-    final wide = mq.size.width > 640;
+    final wide = kIsWeb && mq.size.width > 640;
     if (!wide && !force) return child;
     const w = 402.0, h = 874.0;
     final inner = Material(type: MaterialType.transparency, child: MediaQuery(
