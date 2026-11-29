@@ -397,10 +397,10 @@ class Confetti extends CustomPainter {
     if (p <= 0 || p >= 1) return;
     final c = size.center(Offset.zero);
     for (var i = 0; i < 26; i++) {
-      final a = -math.pi / 2 + (i / 26 - 0.5) * math.pi * 1.5;
+      final a = -math.pi / 2 + (i / 26 - 0.5) * math.pi * 1.15;
       final v = 90 + (i * 37 % 60);
       final x = c.dx + math.cos(a) * v * p * 1.3;
-      final y = c.dy + math.sin(a) * v * p + 160 * p * p;
+      final y = c.dy + math.sin(a) * v * p * 1.5 + 130 * p * p;
       canvas.save();
       canvas.translate(x, y);
       canvas.rotate(p * 8 + i);

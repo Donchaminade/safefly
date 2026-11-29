@@ -107,7 +107,7 @@ class DetailState extends State<Detail> with TickerProviderStateMixin {
   late final heart = AnimationController(vsync: this, duration: const Duration(milliseconds: 650), value: 1);
   late final share = AnimationController(vsync: this, duration: const Duration(milliseconds: 500), value: 1);
   late final reserve = AnimationController(vsync: this, duration: const Duration(milliseconds: 1700));
-  late final burst = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  late final burst = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
   late final spin = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat();
   final scroll = ScrollController();
   final pager = PageController();
