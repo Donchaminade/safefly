@@ -1,3 +1,7 @@
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -16,6 +20,9 @@ Future<void> main() async {
   if (demo) AppState.i.resetDemo();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
   runApp(SafeflyApp(demo: demo, device: q['device'] == '1', screen: q['screen']));
+  if (kIsWeb) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => globalContext.setProperty('sfReady'.toJS, true.toJS));
+  }
 }
 
 class SafeflyApp extends StatefulWidget {
@@ -70,7 +77,7 @@ class DeviceFrame extends StatelessWidget {
     final wide = mq.size.width > 640;
     if (!wide && !force) return child;
     const w = 402.0, h = 874.0;
-    final inner = MediaQuery(
+    final inner = Material(type: MaterialType.transparency, child: MediaQuery(
       data: mq.copyWith(size: const Size(w, h), padding: const EdgeInsets.only(top: 54, bottom: 30), viewPadding: const EdgeInsets.only(top: 54, bottom: 30)),
       child: Stack(children: [
         Positioned.fill(child: child),
@@ -82,7 +89,7 @@ class DeviceFrame extends StatelessWidget {
           child: IgnorePointer(child: Center(child: Container(width: 134, height: 5, decoration: BoxDecoration(color: Palette.ink, borderRadius: BorderRadius.circular(3))))),
         ),
       ]),
-    );
+    ));
     if (!wide) {
       // Forced device look at phone size (used for recordings): fill the viewport.
       return FittedBox(child: SizedBox(width: w, height: h, child: ClipRect(child: inner)));
