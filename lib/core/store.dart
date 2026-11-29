@@ -112,7 +112,7 @@ class AppState extends ChangeNotifier {
   void _seed() {
     bookings
       ..clear()
-      ..add(Booking(id: 'SF-20931', kind: Vertical.hotels, ref: 'seine', title: 'Hôtel Rive Seine', subtitle: 'Paris, France · Deluxe Room', image: 'assets/img/g10.jpg', start: DateTime(2025, 6, 12), end: DateTime(2025, 6, 15), guests: '2 Adults, 1 Room', total: 858))
+      ..add(Booking(id: 'SF-20931', kind: Vertical.hotels, ref: 'seine', title: 'Hôtel Rive Seine', subtitle: 'Paris, France · Deluxe Room', image: 'assets/img/paris4.jpg', start: DateTime(2025, 6, 12), end: DateTime(2025, 6, 15), guests: '2 Adults, 1 Room', total: 858))
       ..add(Booking(id: 'SF-18804', kind: Vertical.attractions, ref: 'att-rome-0', title: 'Rome Highlights Walking Tour', subtitle: 'Rome · 2–3 hours', image: 'assets/img/rome.jpg', start: DateTime(2025, 3, 2), end: DateTime(2025, 3, 2), guests: '2 Adults', total: 58));
   }
 

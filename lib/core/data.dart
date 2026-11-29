@@ -75,10 +75,10 @@ class Stay {
 
 const _gallery = [
   'assets/img/g6.jpg', 'assets/img/villa.jpg', 'assets/img/g10.jpg', 'assets/img/g4.jpg', 'assets/img/g5.jpg', 'assets/img/g8.jpg',
-  'assets/img/g2.jpg', 'assets/img/g3.jpg', 'assets/img/g7.jpg', 'assets/img/room.jpg', 'assets/img/g11.jpg', 'assets/img/g12.jpg',
+  'assets/img/g2.jpg', 'assets/img/burj.jpg', 'assets/img/marina1.jpg', 'assets/img/room.jpg', 'assets/img/g11.jpg', 'assets/img/g12.jpg',
 ];
 
-List<String> _rot(int k) => [for (var i = 0; i < 12; i++) _gallery[(i + k) % 12]];
+List<String> _g(List<String> names) => [for (final n in names) 'assets/img/$n.jpg'];
 
 const _rooms = [
   Room('Deluxe Room', '1 King Bed', 'assets/img/g8.jpg', 412),
@@ -89,19 +89,19 @@ const _rooms = [
 final stays = [
   Stay(id: 'atlantis', name: 'Atlantis The Royal', dest: 'dubai', area: 'Dubai, United Arab Emirates', rating: 4.8, reviews: 24845, price: 412, images: _gallery, rooms: _rooms,
       about: 'Ultra-luxury resort on Palm Jumeirah with sky pools, beach villas and 17 restaurants.'),
-  Stay(id: 'marina', name: 'Marina Bay Residence', dest: 'dubai', area: 'Dubai Marina, UAE', rating: 4.6, reviews: 9812, price: 238, images: _rot(2), rooms: _rooms, verdict: 'Very good',
+  Stay(id: 'marina', name: 'Marina Bay Residence', dest: 'dubai', area: 'Dubai Marina, UAE', rating: 4.6, reviews: 9812, price: 238, images: _g(['marina2', 'marina3', 'marina1', 'dubai', 'g12', 'g8', 'g11', 'room']), rooms: _rooms, verdict: 'Very good',
       about: 'Modern apartments over the marina, 3 minutes from the beach and the tram.'),
-  Stay(id: 'desert', name: 'Al Wadi Desert Camp', dest: 'dubai', area: 'Ras Al Khaimah, UAE', rating: 4.7, reviews: 3120, price: 319, images: _rot(4), rooms: _rooms,
+  Stay(id: 'desert', name: 'Al Wadi Desert Camp', dest: 'dubai', area: 'Ras Al Khaimah, UAE', rating: 4.7, reviews: 3120, price: 319, images: _g(['dune2', 'camp1', 'dune3', 'camp2', 'g11', 'room']), rooms: _rooms,
       about: 'Private pool tents in the dunes with sunset camel rides.'),
-  Stay(id: 'seine', name: 'Hôtel Rive Seine', dest: 'paris', area: 'Paris, France', rating: 4.7, reviews: 6230, price: 286, images: _rot(5), rooms: _rooms,
+  Stay(id: 'seine', name: 'Hôtel Rive Seine', dest: 'paris', area: 'Paris, France', rating: 4.7, reviews: 6230, price: 286, images: _g(['paris4', 'paris3', 'paris5', 'paris', 'paris2', 'g11', 'room']), rooms: _rooms,
       about: 'Boutique hotel on the left bank with Eiffel Tower views from the top floors.'),
-  Stay(id: 'shibuya', name: 'Shibuya Sky Hotel', dest: 'tokyo', area: 'Tokyo, Japan', rating: 4.6, reviews: 8104, price: 198, images: _rot(7), rooms: _rooms, verdict: 'Very good',
+  Stay(id: 'shibuya', name: 'Shibuya Sky Hotel', dest: 'tokyo', area: 'Tokyo, Japan', rating: 4.6, reviews: 8104, price: 198, images: _g(['tokyo2', 'tokyo3', 'tokyo4', 'tokyo', 'g12', 'g8']), rooms: _rooms, verdict: 'Very good',
       about: 'High-rise rooms above the scramble crossing, onsen on the 30th floor.'),
-  Stay(id: 'caldera', name: 'Caldera Cave Suites', dest: 'santorini', area: 'Oia, Santorini, Greece', rating: 4.9, reviews: 2210, price: 455, images: _rot(9), rooms: _rooms, verdict: 'Exceptional',
+  Stay(id: 'caldera', name: 'Caldera Cave Suites', dest: 'santorini', area: 'Oia, Santorini, Greece', rating: 4.9, reviews: 2210, price: 455, images: _g(['sant2', 'sant3', 'santorini', 'sant4', 'g12', 'room']), rooms: _rooms, verdict: 'Exceptional',
       about: 'Whitewashed cave suites with private plunge pools facing the sunset.'),
-  Stay(id: 'ubud', name: 'Ubud Jungle Villas', dest: 'bali', area: 'Ubud, Bali, Indonesia', rating: 4.8, reviews: 5400, price: 142, images: _rot(3), rooms: _rooms,
+  Stay(id: 'ubud', name: 'Ubud Jungle Villas', dest: 'bali', area: 'Ubud, Bali, Indonesia', rating: 4.8, reviews: 5400, price: 142, images: _g(['bali3', 'g7', 'bali2', 'bali4', 'bali', 'g5', 'g11']), rooms: _rooms,
       about: 'Villas over the jungle canopy with infinity pools and daily yoga.'),
-  Stay(id: 'lagoon', name: 'Lagoon Water Villas', dest: 'maldives', area: 'North Malé Atoll, Maldives', rating: 4.9, reviews: 1980, price: 690, images: _rot(1), rooms: _rooms, verdict: 'Exceptional',
+  Stay(id: 'lagoon', name: 'Lagoon Water Villas', dest: 'maldives', area: 'North Malé Atoll, Maldives', rating: 4.9, reviews: 1980, price: 690, images: _g(['mald2', 'mald3', 'mald4', 'maldives', 'g12', 'g8']), rooms: _rooms, verdict: 'Exceptional',
       about: 'Overwater villas with glass floors and a house reef at your ladder.'),
 ];
 
@@ -109,7 +109,8 @@ Stay stayById(String id) => stays.firstWhere((s) => s.id == id, orElse: () => st
 
 /// Generic bookable item for Flights / Car Rentals / Attractions.
 class Offer {
-  const Offer({required this.id, required this.kind, required this.title, required this.subtitle, required this.image, required this.price, required this.unit, required this.rating, required this.reviews, required this.facts, this.about = ''});
+  const Offer({required this.id, required this.kind, required this.title, required this.subtitle, required this.image, required this.price, required this.unit, required this.rating, required this.reviews, required this.facts, this.about = '', this.gallery = const []});
+  final List<String> gallery;
   final String id;
   final Vertical kind;
   final String title;
@@ -139,6 +140,7 @@ List<Offer> flightsFor(String from, String to) {
         rating: 4.7 - i * 0.1,
         reviews: 5120 - i * 830,
         facts: [('Depart', airlines[i].$2), ('Arrive', airlines[i].$3), ('Duration', airlines[i].$4), ('Cabin', 'Economy'), ('Bag', '23 kg'), ('Seat', 'Choose later')],
+        gallery: cityGallery(to),
         about: 'Round trip, ${airlines[i].$5.toLowerCase()}. Meal and 23 kg checked bag included. Free change up to 24 h before departure.',
       ),
   ];
@@ -160,17 +162,29 @@ List<Offer> carsIn(String dest) {
         rating: 4.8 - i * 0.15,
         reviews: 1420 - i * 300,
         facts: [('Gearbox', cars[i].$4.split(' · ')[0]), ('Seats', '4'), ('Fuel', cars[i].$4.split(' · ')[2]), ('Mileage', 'Unlimited'), ('Pick-up', '${d.city} Airport'), ('Insurance', 'Included')],
+        gallery: cityGallery(dest),
         about: 'Free cancellation up to 48 h before pick-up. Full-to-full fuel policy.',
       ),
   ];
 }
 
+String _cityAlt(String dest) => switch (dest) {
+      'tokyo' => 'assets/img/tokyo3.jpg', 'santorini' => 'assets/img/sant2.jpg', 'bali' => 'assets/img/bali3.jpg', 'maldives' => 'assets/img/mald3.jpg',
+      _ => destById(dest).image,
+    };
+
+List<String> cityGallery(String dest) => switch (dest) {
+      'dubai' => _g(['dubai', 'marina2', 'burj']), 'paris' => _g(['paris', 'paris4', 'paris3']), 'tokyo' => _g(['tokyo', 'tokyo2', 'tokyo3']),
+      'santorini' => _g(['santorini', 'sant2', 'sant3']), 'bali' => _g(['bali', 'bali3', 'bali2']), 'maldives' => _g(['maldives', 'mald2', 'mald3']),
+      _ => [destById(dest).image],
+    };
+
 List<Offer> attractionsIn(String dest) {
   final d = destById(dest);
   final items = switch (dest) {
-    'dubai' => [('Burj Khalifa: At the Top', 'assets/img/burj.jpg', 45), ('Desert Safari with BBQ', 'assets/img/desert.jpg', 59), ('Marina Yacht Cruise', 'assets/img/g5.jpg', 72)],
-    'paris' => [('Louvre Museum Priority Entry', 'assets/img/louvre.jpg', 22), ('Seine Dinner Cruise', 'assets/img/paris.jpg', 89), ('Versailles Day Trip', 'assets/img/g9.jpg', 65)],
-    _ => [('${d.city} Highlights Walking Tour', d.image, 29), ('Sunset Boat Trip', 'assets/img/g5.jpg', 54), ('Local Food Tasting', 'assets/img/g3.jpg', 38)],
+    'dubai' => [('Burj Khalifa: At the Top', 'assets/img/burj.jpg', 45), ('Desert Safari with BBQ', 'assets/img/dune2.jpg', 59), ('Marina Yacht Cruise', 'assets/img/marina2.jpg', 72)],
+    'paris' => [('Louvre Museum Priority Entry', 'assets/img/louvre.jpg', 22), ('Seine Dinner Cruise', 'assets/img/paris.jpg', 89), ('Paris from Above Tour', 'assets/img/paris5.jpg', 65)],
+    _ => [('${d.city} Highlights Walking Tour', d.image, 29), ('Sunset Views Tour', _cityAlt(dest), 54), ('Local Food Tasting', cityGallery(dest).last, 38)],
   };
   return [
     for (var i = 0; i < items.length; i++)
@@ -185,6 +199,7 @@ List<Offer> attractionsIn(String dest) {
         rating: 4.8 - i * 0.1,
         reviews: 12040 - i * 3100,
         facts: [('Duration', ['2–3 hours', '6 hours', '3 hours'][i]), ('Language', 'English, French'), ('Ticket', 'Mobile'), ('Group', 'Max 12'), ('Pick-up', i == 1 ? 'Hotel' : 'Meeting point'), ('Cancel', 'Free 24 h')],
+        gallery: cityGallery(dest),
         about: 'Instant confirmation. Show your mobile ticket at the entrance.',
       ),
   ];

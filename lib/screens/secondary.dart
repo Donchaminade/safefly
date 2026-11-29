@@ -191,7 +191,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final done = s.bookings.where((b) => !b.cancelled).length;
     return Sub(title: 'Profile', children: [
       const SizedBox(height: 6),
-      const Center(child: CircleAvatar(radius: 44, backgroundImage: AssetImage('assets/img/avatar.jpg'))),
+      Center(child: LetterAvatar(name: s.name, size: 88)),
       const SizedBox(height: 10),
       Center(child: Text(s.name, style: Faces.sans(18, weight: 700))),
       Center(child: Text('Lomé, Togo · member since 2024', style: Faces.sans(12, color: Palette.sub))),

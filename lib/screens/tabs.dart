@@ -506,7 +506,7 @@ class MoreTab extends StatelessWidget {
               child: Panel(
                 radius: 22,
                 child: Row(children: [
-                  const CircleAvatar(radius: 28, backgroundImage: AssetImage('assets/img/avatar.jpg')),
+                  LetterAvatar(name: s.name, size: 56, border: false),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

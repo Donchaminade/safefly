@@ -46,7 +46,7 @@ class DetailModel {
 
   factory DetailModel.offer(Offer o) => DetailModel(
         id: o.id, kind: o.kind, title: o.title, location: o.subtitle, rating: o.rating, reviews: o.reviews, verdict: o.rating >= 4.7 ? 'Excellent' : 'Very good',
-        price: o.price, unit: o.unit, images: [o.image, 'assets/img/g9.jpg', 'assets/img/g5.jpg', 'assets/img/g3.jpg'], about: o.about, offer: o,
+        price: o.price, unit: o.unit, images: [o.image, ...o.gallery.where((g) => g != o.image)], about: o.about, offer: o,
         features: [
           for (final f in o.facts)
             Feature(

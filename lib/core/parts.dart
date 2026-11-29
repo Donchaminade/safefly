@@ -526,3 +526,30 @@ void toast(BuildContext context, String text, {String? action, VoidCallback? onA
     action: action == null ? null : SnackBarAction(label: action, textColor: Palette.greenLight, onPressed: onAction ?? () {}),
   ));
 }
+
+/// Neutral initials avatar (no photo of a real person).
+class LetterAvatar extends StatelessWidget {
+  const LetterAvatar({super.key, required this.name, this.size = 40, this.border = true});
+  final String name;
+  final double size;
+  final bool border;
+  String get initials {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return '?';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return (parts.first[0] + parts.last[0]).toUpperCase();
+  }
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Palette.mint, Color(0xFFCDEBD8)]),
+          border: border ? Border.all(color: Palette.white, width: size > 60 ? 3 : 2) : null,
+          boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 10, offset: Offset(0, 3))],
+        ),
+        child: Text(initials, style: Faces.sans(size * 0.36, weight: 700, color: Palette.greenDeep, spacing: 0.2)),
+      );
+}

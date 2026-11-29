@@ -256,16 +256,7 @@ class _Header extends StatelessWidget {
               offset: Offset.zero,
               child: Tap(
                 onTap: () => Navigator.of(context).push(RisePage(const ProfilePage())),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Palette.white, width: 2),
-                    boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 10, offset: Offset(0, 3))],
-                    image: const DecorationImage(image: AssetImage('assets/img/avatar.jpg'), fit: BoxFit.cover, alignment: Alignment(0, -0.6)),
-                  ),
-                ),
+                child: Watch(builder: (context, s) => LetterAvatar(name: s.name)),
               ),
             ),
           ],
